@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# uv
+.uv/
+
+# Data — large files, never commit
+data/
+shared/
+
+# Model checkpoints
+project/*/outputs/checkpoints/
+project/*/outputs/preds/
+
+# Logs
+project/*/logs/
+*.log
+
+# HuggingFace / torch cache
+.cache/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Visualization outputs (regeneratable)
+project/*/outputs/*.png
+project/*/outputs/*.jpg
+
+# wandb
+wandb/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Credentials
+.env
+*.pem
+*.key

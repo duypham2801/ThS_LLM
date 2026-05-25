@@ -1,0 +1,61 @@
+[project]
+name = "medgrounddet"
+version = "0.1.0"
+description = "Semi-supervised Medical Grounded Detection via Report Supervision"
+requires-python = ">=3.10"
+dependencies = [
+    # ML core
+    "torch==2.1.0",
+    "torchvision==0.16.0",
+
+    # Vision-language
+    "transformers==4.40.0",
+    "peft",
+    "accelerate",
+    "bitsandbytes",
+
+    # Detection
+    "pycocoevalcap",
+    "pycocotools",
+
+    # Medical NLP parsers
+    "radgraph",
+
+    # Data
+    "huggingface_hub",
+    "datasets",
+    "pandas",
+    "numpy<2.0",
+    "pillow",
+    "opencv-python-headless",
+
+    # Anatomy segmentation
+    "torchxrayvision",
+
+    # Utils
+    "scipy",
+    "einops",
+    "timm",
+    "tqdm",
+    "wandb",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ipykernel",
+    "matplotlib",
+    "seaborn",
+    "rich",
+]
+
+[tool.uv]
+package = false
+
+[[tool.uv.index]]
+name = "pytorch-cu121"
+url = "https://download.pytorch.org/whl/cu121"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu121" }]
+torchvision = [{ index = "pytorch-cu121" }]

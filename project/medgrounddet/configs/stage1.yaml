@@ -1,0 +1,25 @@
+data:
+  data_root: "data/MS_CXR"
+  img_size: 224
+  batch_size: 32
+  num_workers: 4
+
+model:
+  clip_model: "openai/clip-vit-base-patch16"
+  d_model: 256
+  n_heads: 8
+
+train:
+  epochs: 50
+  lr: 1.0e-4
+  weight_decay: 1.0e-4
+  grad_clip: 1.0
+  warmup_epochs: 5
+  lambda_l1: 5.0
+  lambda_giou: 2.0
+
+logging:
+  wandb_project: "medgrounddet-thesis"
+  run_name: "stage1_clip_baseline"
+  log_every: 10        # steps
+  save_dir: "project/medgrounddet/outputs/checkpoints/stage1"
